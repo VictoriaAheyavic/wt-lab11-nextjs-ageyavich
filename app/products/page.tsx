@@ -1,24 +1,7 @@
 import ProductCard from "../components/ProductCard";
+import { products } from "../data/products";
 
-type Product = {
-  id: number;
-  name: string;
-  category: string;
-  description: string;
-  price: number;
-  isAvailable: boolean;
-};
-
-async function getProducts(): Promise<Product[]> {
-  const response = await fetch("http://localhost:3000/api/products", {
-    cache: "no-store",
-  });
-  return response.json();
-}
-
-export default async function Products() {
-  const products = await getProducts();
-
+export default function Products() {
   return (
     <main className="container">
       <h1 className="page-title">Товары</h1>
